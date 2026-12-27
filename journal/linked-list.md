@@ -8,17 +8,16 @@ To understand the concept of Linked Lists and implement different Linked List op
 
 The following C programs were created and uploaded to the "data-structures/linked-list/" folder in GitHub.
 
-S.No.| File Name| Description
-1| "singly-linked-list.c"| Implements a singly linked list using nodes and pointers.
-2| "doubly-linked-list.c"| Implements a doubly linked list with forward and backward links.
-3| "circular-linked-list.c"| Implements a circular linked list where the last node points to the first node.
-4| "insertion.c"| Performs insertion at the beginning, end, and a specified position.
-5| "delete-node.c"| Deletes a node from the linked list.
-6| "display.c"| Traverses and displays all elements in the linked list.
-7| "search-node.c"| Searches for a particular element in the linked list.
-8| "reverse-linkedlist.c"| Reverses the order of nodes in a linked list.
-9| "polynomial-addition.c"| Adds two polynomials using linked list representation.
-10| "polynomial-multiplication.c"| Multiplies two polynomials using linked lists.
+1. Singly Linked List
+2. Doubly Linked List
+3. Circular Linked List
+4. Insertion in Linked List
+5. Deletion of a Node
+6. Display Linked List
+7. Searching a Node
+8. Reversing a Linked List
+9. Polynomial Addition
+10.Polynomial Multiplication
 
 3. Concepts Learned
 
