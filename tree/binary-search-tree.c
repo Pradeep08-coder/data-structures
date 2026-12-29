@@ -1,6 +1,59 @@
 #include <stdio.h>
 #include <stdlib.h>
-typedef struct Node{int data;struct Node*l,*r;}Node;
-Node*insert(Node*n,int x){if(!n){n=malloc(sizeof(Node));n->data=x;n->l=n->r=NULL;}else if(x<n->data)n->l=insert(n->l,x);else if(x>n->data)n->r=insert(n->r,x);return n;}
-void inorder(Node*n){if(n){inorder(n->l);printf("%d ",n->data);inorder(n->r);}}
-int main(void){Node*root=NULL;int n,x;printf("Number of values: ");scanf("%d",&n);for(int i=0;i<n;i++){scanf("%d",&x);root=insert(root,x);}printf("BST inorder: ");inorder(root);puts("");return 0;}
+
+typedef struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+} Node;
+
+Node *insert(Node *root, int value) {
+    if (root == NULL) {
+        Node *newNode = malloc(sizeof(Node));
+        if (newNode == NULL) {
+            printf("Memory allocation failed.\n");
+            exit(1);
+        }
+
+        newNode->data = value;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    } else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+void inorder(Node *root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+int main(void) {
+    Node *root = NULL;
+    int count, value;
+
+    printf("Enter number of values: ");
+    scanf("%d", &count);
+
+    printf("Enter %d values: ", count);
+    for (int i = 0; i < count; i++) {
+        scanf("%d", &value);
+        root = insert(root, value);
+    }
+
+    printf("BST inorder traversal: ");
+    inorder(root);
+    printf("\n");
+
+    return 0;
+}
