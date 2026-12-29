@@ -1,7 +1,54 @@
 #include <stdio.h>
-typedef struct Node{int v;struct Node*l,*r;}Node;
-Node a={1,NULL,NULL},b={2,NULL,NULL},c={3,NULL,NULL},d={4,NULL,NULL},e={5,NULL,NULL};
-void in(Node*n){if(n){in(n->l);printf("%d ",n->v);in(n->r);}}
-void pre(Node*n){if(n){printf("%d ",n->v);pre(n->l);pre(n->r);}}
-void post(Node*n){if(n){post(n->l);post(n->r);printf("%d ",n->v);}}
-int main(void){a.l=&b;a.r=&c;b.l=&d;b.r=&e;printf("Inorder: ");in(&a);printf("\nPreorder: ");pre(&a);printf("\nPostorder: ");post(&a);puts("");return 0;}
+
+typedef struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+} Node;
+
+void inorder(Node *root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+void preorder(Node *root) {
+    if (root != NULL) {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+void postorder(Node *root) {
+    if (root != NULL) {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+int main(void) {
+    Node n1 = {1, NULL, NULL};
+    Node n2 = {2, NULL, NULL};
+    Node n3 = {3, NULL, NULL};
+    Node n4 = {4, NULL, NULL};
+    Node n5 = {5, NULL, NULL};
+
+    n1.left = &n2;
+    n1.right = &n3;
+    n2.left = &n4;
+    n2.right = &n5;
+
+    printf("Inorder: ");
+    inorder(&n1);
+    printf("\nPreorder: ");
+    preorder(&n1);
+    printf("\nPostorder: ");
+    postorder(&n1);
+    printf("\n");
+
+    return 0;
+}
