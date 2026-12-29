@@ -1,7 +1,64 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include <string.h>
-typedef struct Node{char v;struct Node*l,*r;}Node;
-Node*make(char c){Node*n=malloc(sizeof(Node));n->v=c;n->l=n->r=NULL;return n;}
-int main(void){char post[100];Node*st[100];int top=-1;printf("Enter single-character postfix expression: ");scanf("%99s",post);for(int i=0;post[i];i++){Node*n=make(post[i]);if(isalnum((unsigned char)post[i]))st[++top]=n;else{if(top<1){puts("Invalid postfix expression");return 1;}n->r=st[top--];n->l=st[top--];st[++top]=n;}}if(top!=0){puts("Invalid postfix expression");return 1;}Node*root=st[top];printf("Prefix expression: ");Node*q[100];int f=0,b=0;q[b++]=root;while(f<b){Node*n=q[f++];printf("%c",n->v);if(n->l)q[b++]=n->l;if(n->r)q[b++]=n->r;}puts("");return 0;}
+
+typedef struct Node {
+    char data;
+    struct Node *left;
+    struct Node *right;
+} Node;
+
+Node *createNode(char value) {
+    Node *newNode = malloc(sizeof(Node));
+    if (newNode == NULL) {
+        printf("Memory allocation failed.\n");
+        exit(1);
+    }
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+
+void preorder(Node *root) {
+    if (root != NULL) {
+        printf("%c ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+int main(void) {
+    char postfix[100];
+    Node *stack[100];
+    int top = -1;
+
+    printf("Enter a single-character postfix expression: ");
+    scanf("%99s", postfix);
+
+    for (int i = 0; postfix[i] != '\0'; i++) {
+        Node *newNode = createNode(postfix[i]);
+
+        if (isalnum((unsigned char)postfix[i])) {
+            stack[++top] = newNode;
+        } else {
+            if (top < 1) {
+                printf("Invalid postfix expression.\n");
+                return 1;
+            }
+            newNode->right = stack[top--];
+            newNode->left = stack[top--];
+            stack[++top] = newNode;
+        }
+    }
+
+    if (top != 0) {
+        printf("Invalid postfix expression.\n");
+        return 1;
+    }
+
+    printf("Prefix expression: ");
+    preorder(stack[top]);
+    printf("\n");
+    return 0;
+}
