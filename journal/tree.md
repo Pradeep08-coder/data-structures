@@ -1,16 +1,16 @@
-Tree – Data Structures Practice Journal
+# Tree – Data Structures Practice Journal
 
-1. Aim
+## 1. Aim
 
 To understand Tree data structures and implement different tree operations and applications using C programming. The objective is to learn binary trees, binary search trees, tree traversals, tree properties and balanced trees.
 
-2. Introduction
+## 2. Introduction
 
 A Tree is a non-linear hierarchical data structure made up of nodes connected by edges. The topmost node is called the root, and nodes without children are called leaf nodes.
 
 A binary tree is a tree in which each node can have at most two children, called the left child and right child. A Binary Search Tree (BST) follows the ordering rule in which values smaller than a node are placed in its left subtree and larger values are placed in its right subtree.
 
-3. Programs Solved
+## 3. Programs Solved
 
 1. Tree Traversal
 2. Binary Tree Creation
@@ -28,7 +28,7 @@ A binary tree is a tree in which each node can have at most two children, called
 14. Threaded Binary Tree
 15. Expression Tree
 
-4. Concepts Learned
+## 4. Concepts Learned
 
 - Understanding tree terminology, nodes, edges, root and leaf nodes.
 - Creating binary trees using structures and pointers.
@@ -44,7 +44,7 @@ A binary tree is a tree in which each node can have at most two children, called
 - Understanding threaded binary trees.
 - Constructing and traversing expression trees.
 
-5. Problems Faced
+## 5. Problems Faced
 
 1. Understanding the parent-child relationship between tree nodes.
 2. Maintaining correct links during insertion and deletion.
@@ -55,7 +55,7 @@ A binary tree is a tree in which each node can have at most two children, called
 7. Understanding AVL balance factors and rotations.
 8. Managing pointers while constructing threaded and expression trees.
 
-6. Solutions
+## 6. Solutions
 
 1. Used structures with left and right pointers to represent tree nodes.
 2. Followed BST ordering rules during insertion and searching.
@@ -66,7 +66,7 @@ A binary tree is a tree in which each node can have at most two children, called
 7. Updated node heights and applied suitable AVL rotations.
 8. Checked pointer connections carefully while constructing special trees.
 
-7. Testing and Verification
+## 7. Testing and Verification
 
 - Compiled the C programs using GCC.
 - Executed the programs in the VS Code terminal.
@@ -76,7 +76,7 @@ A binary tree is a tree in which each node can have at most two children, called
 - Tested height, node count and leaf node count.
 - Verified level-order traversal, AVL insertion and other tree applications.
 
-8. GitHub Upload
+## 8. GitHub Upload
 
 Created a separate "tree/" folder inside the Data Structures repository.
 
@@ -87,10 +87,10 @@ Folder: "tree/"
 
 The completed C source files and README file were added to the repository.
 
-9. Outcome
+## 9. Outcome
 
 Completed 15 tree-related C programs covering binary trees, Binary Search Trees, traversals, tree properties, AVL trees, heaps and other tree applications. Improved understanding of hierarchical data structures, recursion and pointer operations.
 
-10. Conclusion
+## 10. Conclusion
 
 This practice helped me understand the working and applications of tree data structures. Implementing different tree operations improved my knowledge of recursion, pointers, searching, traversal and balanced tree concepts.
