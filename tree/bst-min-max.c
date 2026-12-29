@@ -1,5 +1,55 @@
 #include <stdio.h>
 #include <stdlib.h>
-typedef struct Node{int v;struct Node*l,*r;}Node;
-Node*ins(Node*n,int x){if(!n){n=malloc(sizeof(Node));n->v=x;n->l=n->r=NULL;}else if(x<n->v)n->l=ins(n->l,x);else if(x>n->v)n->r=ins(n->r,x);return n;}
-int main(void){Node*r=NULL;int a[]={40,20,60,10,30,50,70};for(int i=0;i<7;i++)r=ins(r,a[i]);Node*p=r;while(p->l)p=p->l;printf("Minimum: %d\n",p->v);p=r;while(p->r)p=p->r;printf("Maximum: %d\n",p->v);return 0;}
+
+typedef struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+} Node;
+
+Node *insert(Node *root, int value) {
+    if (root == NULL) {
+        Node *newNode = malloc(sizeof(Node));
+        if (newNode == NULL) {
+            printf("Memory allocation failed.\n");
+            exit(1);
+        }
+
+        newNode->data = value;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    } else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+int main(void) {
+    Node *root = NULL;
+    int values[] = {40, 20, 60, 10, 30, 50, 70};
+    int size = sizeof(values) / sizeof(values[0]);
+
+    for (int i = 0; i < size; i++) {
+        root = insert(root, values[i]);
+    }
+
+    Node *current = root;
+    while (current->left != NULL) {
+        current = current->left;
+    }
+    printf("Minimum value: %d\n", current->data);
+
+    current = root;
+    while (current->right != NULL) {
+        current = current->right;
+    }
+    printf("Maximum value: %d\n", current->data);
+
+    return 0;
+}
