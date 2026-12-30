@@ -24,6 +24,27 @@ void insertionSort(int a[], int n)
     }
 }
 
+int copyFile(const char *sourceName, const char *destinationName)
+{
+    FILE *source = fopen(sourceName, "r");
+    FILE *destination = fopen(destinationName, "w");
+    int value;
+
+    if (source == NULL || destination == NULL) {
+        perror("File copy failed");
+        if (source) fclose(source);
+        if (destination) fclose(destination);
+        return 0;
+    }
+
+    while (fscanf(source, "%d", &value) == 1)
+        fprintf(destination, "%d\n", value);
+
+    fclose(source);
+    fclose(destination);
+    return 1;
+}
+
 int mergeFiles(const char *fileA, const char *fileB, const char *outputName)
 {
     FILE *a = fopen(fileA, "r");
@@ -125,9 +146,8 @@ int main(void)
                 snprintf(second, sizeof(second), "run_%d.txt", i + 1);
                 if (!mergeFiles(first, second, merged))
                     return 1;
-            } else {
-                if (!mergeFiles(first, first, merged))
-                    return 1;
+            } else if (!copyFile(first, merged)) {
+                return 1;
             }
             newCount++;
         }
