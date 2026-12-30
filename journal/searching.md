@@ -2,61 +2,54 @@
 
 ## Aim
 
-To understand and implement different searching techniques using the C programming language and learn how to locate a required element in an array efficiently.
+To understand and implement the two fundamental searching techniques, Linear Search and Binary Search, using the C programming language.
 
 ## Introduction
 
-Searching is the process of finding the location of a particular element in a collection of data. Different searching algorithms are used depending on whether the data is sorted and how the elements are arranged. In this practice, several searching methods were studied and implemented using C.
+Searching is the process of locating a required element in a collection of data. Linear Search checks elements one by one, whereas Binary Search repeatedly divides the search range into smaller parts. The choice of algorithm depends on the arrangement of the data.
 
 ## Programs Solved
 
 1. Linear Search
 2. Binary Search
-3. Sentinel Search
-4. Jump Search
-5. Interpolation Search
-6. Exponential Search
-7. Ternary Search
-8. Fibonacci Search
 
 ## Concepts Learned
 
 - Understanding the purpose of searching algorithms.
-- Traversing an array to locate an element.
-- Applying divide-and-conquer techniques in searching.
-- Understanding the importance of sorted input for binary-search-based methods.
-- Using range reduction to improve search efficiency.
-- Comparing searching algorithms based on their time complexity.
-- Handling cases where the required element is not present.
+- Traversing an array to find a required element.
+- Applying the divide-and-conquer approach in Binary Search.
+- Understanding the difference between searching sorted and unsorted arrays.
+- Using lower, upper and middle indexes correctly.
+- Comparing the time complexity of Linear Search and Binary Search.
+- Handling cases where the search element is not present.
 
 ## Problems Faced
 
-- Understanding the working steps of different searching techniques.
-- Maintaining correct lower and upper boundaries.
-- Avoiding invalid array indexes during searching.
-- Identifying which algorithms require sorted input.
-- Handling repeated values and cases where the search key is outside the array range.
+- Understanding the steps involved in both searching methods.
+- Maintaining correct array indexes and search boundaries.
+- Identifying why Binary Search requires sorted input.
+- Handling elements that are not present in the array.
 
 ## Solutions
 
-- Practised each algorithm with small sample arrays.
+- Practised both algorithms with small sample arrays.
 - Checked array boundaries before accessing elements.
-- Used sorted input for algorithms that require it.
-- Tested both successful and unsuccessful search cases.
-- Divided the logic into clear steps and functions wherever required.
+- Entered the array in ascending order for Binary Search.
+- Tested successful and unsuccessful search cases.
+- Used clear conditions to update the search range.
 
 ## Testing and Verification
 
-The programs can be compiled using GCC and tested with different inputs, including elements at the beginning, middle and end of an array, values that are not present, and arrays containing a single element. For algorithms that require sorted data, the input should be provided in ascending order.
+The programs can be compiled using GCC and tested with different inputs, including elements at the beginning, middle and end of an array, values that are not present, and arrays containing a single element. Binary Search must be tested with an array sorted in ascending order.
 
 ## GitHub Upload
 
-All searching program files are stored in the `searching` folder of the Data Structures repository. This journal is maintained in the `journal` folder to document the learning activities and concepts covered.
+The two searching program files are stored in the `searching` folder of the Data Structures repository. This journal is maintained in the `journal` folder to document the learning activities and concepts covered.
 
 ## Outcome
 
-Implemented eight searching algorithms in C and understood how their approaches differ in locating elements in an array.
+Implemented Linear Search and Binary Search in C and understood their working methods and differences in efficiency.
 
 ## Conclusion
 
-This practice improved the understanding of searching techniques, array operations, boundary conditions and algorithm efficiency. It also provided practical experience in organizing and maintaining C programs in GitHub.
+This practice improved the understanding of basic searching techniques, array traversal, search boundaries and algorithm efficiency. It also provided practical experience in organizing C programs and maintaining documentation in GitHub.
